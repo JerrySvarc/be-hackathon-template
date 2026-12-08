@@ -10,7 +10,10 @@ const itemFields = {
   total: { type: 'integer', minimum: 1, maximum: 100 },
 };
 const object = (properties, required = Object.keys(properties)) => ({
-  type: 'object', properties, ...(required.length ? { required } : {}), additionalProperties: false,
+  type: 'object',
+  properties,
+  ...(required.length ? { required } : {}),
+  additionalProperties: false,
 });
 const schemas = {
   empty: object({}),
@@ -23,12 +26,18 @@ const schemas = {
   updateItem: { ...object(itemFields, []), minProperties: 1 },
   createLoan: object({ itemId: uuid }),
 };
-const validators = Object.fromEntries(Object.entries(schemas).map(([key, schema]) => [key, ajv.compile(schema)]));
+const validators = Object.fromEntries(
+  Object.entries(schemas).map(([key, schema]) => [key, ajv.compile(schema)]),
+);
 function validate(key, value) {
   const validator = validators[key];
   if (!validator(value)) {
-    throw new AppError(400, 'invalidInput', 'Input validation failed', structuredClone(validator.errors));
+    throw new AppError(
+      400,
+      'invalidInput',
+      'Input validation failed',
+      structuredClone(validator.errors),
+    );
   }
-  return value;
 }
 module.exports = { validate, schemas };

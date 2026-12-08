@@ -5,18 +5,18 @@ services:
       POSTGRES_USER: exam
       POSTGRES_PASSWORD: exam-local
       POSTGRES_DB: exam
-    ports: ["127.0.0.1:5433:5432"]
-    volumes: ["postgres-data:/var/lib/postgresql/data"]
+    ports: ['127.0.0.1:5433:5432']
+    volumes: ['postgres-data:/var/lib/postgresql/data']
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U exam -d exam"]
+      test: ['CMD-SHELL', 'pg_isready -U exam -d exam']
       interval: 2s
       retries: 30
   mongo:
     image: mongo:8
-    ports: ["127.0.0.1:27018:27017"]
-    volumes: ["mongo-data:/data/db"]
+    ports: ['127.0.0.1:27018:27017']
+    volumes: ['mongo-data:/data/db']
     healthcheck:
-      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      test: ['CMD', 'mongosh', '--quiet', '--eval', "db.adminCommand('ping').ok"]
       interval: 2s
       retries: 30
 volumes:

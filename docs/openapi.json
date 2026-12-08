@@ -2,7 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Hackathon lending API",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "description": "Query parameters are not supported. POST and PATCH require JSON, including {} for empty input."
   },
   "servers": [
     {
@@ -14,7 +15,6 @@
       "get": {
         "summary": "Database readiness",
         "security": [],
-        "description": "Unknown query parameters are rejected. POST/PATCH require application/json, including {} for empty input.",
         "responses": {
           "200": {
             "description": "Success",
@@ -27,14 +27,7 @@
             }
           },
           "default": {
-            "description": "400 invalidInput; 401 unauthenticated/invalidCredentials; 403 forbidden; 404 notFound; 409 conflict; 413 payloadTooLarge; 415 unsupportedMediaType; 500 internalError",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error"
           }
         }
       }
@@ -43,7 +36,6 @@
       "get": {
         "summary": "This API contract",
         "security": [],
-        "description": "Unknown query parameters are rejected. POST/PATCH require application/json, including {} for empty input.",
         "responses": {
           "200": {
             "description": "Success",
@@ -56,14 +48,7 @@
             }
           },
           "default": {
-            "description": "400 invalidInput; 401 unauthenticated/invalidCredentials; 403 forbidden; 404 notFound; 409 conflict; 413 payloadTooLarge; 415 unsupportedMediaType; 500 internalError",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error"
           }
         }
       }
@@ -72,7 +57,6 @@
       "post": {
         "summary": "Login using demo credentials",
         "security": [],
-        "description": "Unknown query parameters are rejected. POST/PATCH require application/json, including {} for empty input.",
         "responses": {
           "200": {
             "description": "Success",
@@ -85,14 +69,7 @@
             }
           },
           "default": {
-            "description": "400 invalidInput; 401 unauthenticated/invalidCredentials; 403 forbidden; 404 notFound; 409 conflict; 413 payloadTooLarge; 415 unsupportedMediaType; 500 internalError",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error"
           }
         },
         "requestBody": {
@@ -115,7 +92,6 @@
             "session": []
           }
         ],
-        "description": "Unknown query parameters are rejected. POST/PATCH require application/json, including {} for empty input.",
         "responses": {
           "200": {
             "description": "Success",
@@ -128,14 +104,7 @@
             }
           },
           "default": {
-            "description": "400 invalidInput; 401 unauthenticated/invalidCredentials; 403 forbidden; 404 notFound; 409 conflict; 413 payloadTooLarge; 415 unsupportedMediaType; 500 internalError",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error"
           }
         }
       }
@@ -148,20 +117,12 @@
             "session": []
           }
         ],
-        "description": "Unknown query parameters are rejected. POST/PATCH require application/json, including {} for empty input.",
         "responses": {
           "204": {
             "description": "Success"
           },
           "default": {
-            "description": "400 invalidInput; 401 unauthenticated/invalidCredentials; 403 forbidden; 404 notFound; 409 conflict; 413 payloadTooLarge; 415 unsupportedMediaType; 500 internalError",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error"
           }
         },
         "requestBody": {
@@ -180,7 +141,6 @@
       "get": {
         "summary": "Public catalog with availability",
         "security": [],
-        "description": "Unknown query parameters are rejected. POST/PATCH require application/json, including {} for empty input.",
         "responses": {
           "200": {
             "description": "Success",
@@ -196,14 +156,7 @@
             }
           },
           "default": {
-            "description": "400 invalidInput; 401 unauthenticated/invalidCredentials; 403 forbidden; 404 notFound; 409 conflict; 413 payloadTooLarge; 415 unsupportedMediaType; 500 internalError",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error"
           }
         }
       },
@@ -214,7 +167,6 @@
             "session": []
           }
         ],
-        "description": "Unknown query parameters are rejected. POST/PATCH require application/json, including {} for empty input.",
         "responses": {
           "201": {
             "description": "Success",
@@ -227,14 +179,7 @@
             }
           },
           "default": {
-            "description": "400 invalidInput; 401 unauthenticated/invalidCredentials; 403 forbidden; 404 notFound; 409 conflict; 413 payloadTooLarge; 415 unsupportedMediaType; 500 internalError",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error"
           }
         },
         "requestBody": {
@@ -253,7 +198,6 @@
       "get": {
         "summary": "Public item with availability",
         "security": [],
-        "description": "Unknown query parameters are rejected. POST/PATCH require application/json, including {} for empty input.",
         "responses": {
           "200": {
             "description": "Success",
@@ -266,14 +210,7 @@
             }
           },
           "default": {
-            "description": "400 invalidInput; 401 unauthenticated/invalidCredentials; 403 forbidden; 404 notFound; 409 conflict; 413 payloadTooLarge; 415 unsupportedMediaType; 500 internalError",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error"
           }
         },
         "parameters": [
@@ -295,7 +232,6 @@
             "session": []
           }
         ],
-        "description": "Unknown query parameters are rejected. POST/PATCH require application/json, including {} for empty input.",
         "responses": {
           "200": {
             "description": "Success",
@@ -308,14 +244,7 @@
             }
           },
           "default": {
-            "description": "400 invalidInput; 401 unauthenticated/invalidCredentials; 403 forbidden; 404 notFound; 409 conflict; 413 payloadTooLarge; 415 unsupportedMediaType; 500 internalError",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error"
           }
         },
         "parameters": [
@@ -349,7 +278,6 @@
             "session": []
           }
         ],
-        "description": "Unknown query parameters are rejected. POST/PATCH require application/json, including {} for empty input.",
         "responses": {
           "200": {
             "description": "Success",
@@ -365,14 +293,7 @@
             }
           },
           "default": {
-            "description": "400 invalidInput; 401 unauthenticated/invalidCredentials; 403 forbidden; 404 notFound; 409 conflict; 413 payloadTooLarge; 415 unsupportedMediaType; 500 internalError",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error"
           }
         },
         "parameters": [
@@ -396,7 +317,6 @@
             "session": []
           }
         ],
-        "description": "Unknown query parameters are rejected. POST/PATCH require application/json, including {} for empty input.",
         "responses": {
           "200": {
             "description": "Success",
@@ -412,14 +332,7 @@
             }
           },
           "default": {
-            "description": "400 invalidInput; 401 unauthenticated/invalidCredentials; 403 forbidden; 404 notFound; 409 conflict; 413 payloadTooLarge; 415 unsupportedMediaType; 500 internalError",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error"
           }
         }
       },
@@ -430,7 +343,6 @@
             "session": []
           }
         ],
-        "description": "Unknown query parameters are rejected. POST/PATCH require application/json, including {} for empty input.",
         "responses": {
           "201": {
             "description": "Success",
@@ -443,14 +355,7 @@
             }
           },
           "default": {
-            "description": "400 invalidInput; 401 unauthenticated/invalidCredentials; 403 forbidden; 404 notFound; 409 conflict; 413 payloadTooLarge; 415 unsupportedMediaType; 500 internalError",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error"
           }
         },
         "requestBody": {
@@ -473,7 +378,6 @@
             "session": []
           }
         ],
-        "description": "Unknown query parameters are rejected. POST/PATCH require application/json, including {} for empty input.",
         "responses": {
           "200": {
             "description": "Success",
@@ -486,14 +390,7 @@
             }
           },
           "default": {
-            "description": "400 invalidInput; 401 unauthenticated/invalidCredentials; 403 forbidden; 404 notFound; 409 conflict; 413 payloadTooLarge; 415 unsupportedMediaType; 500 internalError",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error"
           }
         },
         "parameters": [
@@ -517,7 +414,6 @@
             "session": []
           }
         ],
-        "description": "Unknown query parameters are rejected. POST/PATCH require application/json, including {} for empty input.",
         "responses": {
           "200": {
             "description": "Success",
@@ -530,14 +426,7 @@
             }
           },
           "default": {
-            "description": "400 invalidInput; 401 unauthenticated/invalidCredentials; 403 forbidden; 404 notFound; 409 conflict; 413 payloadTooLarge; 415 unsupportedMediaType; 500 internalError",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error"
           }
         },
         "parameters": [
@@ -571,7 +460,6 @@
             "session": []
           }
         ],
-        "description": "Unknown query parameters are rejected. POST/PATCH require application/json, including {} for empty input.",
         "responses": {
           "200": {
             "description": "Success",
@@ -587,14 +475,7 @@
             }
           },
           "default": {
-            "description": "400 invalidInput; 401 unauthenticated/invalidCredentials; 403 forbidden; 404 notFound; 409 conflict; 413 payloadTooLarge; 415 unsupportedMediaType; 500 internalError",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
+            "$ref": "#/components/responses/Error"
           }
         },
         "parameters": [
@@ -612,6 +493,18 @@
     }
   },
   "components": {
+    "responses": {
+      "Error": {
+        "description": "Request failed",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
     "securitySchemes": {
       "session": {
         "type": "apiKey",

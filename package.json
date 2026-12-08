@@ -3,13 +3,18 @@
   "version": "1.0.0",
   "private": true,
   "description": "Express controller / ABL / DAO exam starter",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node --env-file=.env app.js",
     "dev": "node --env-file=.env --watch app.js",
     "setup": "node --env-file=.env scripts/setup.js",
     "test": "node --test test/*.test.js",
-    "test:integration": "node --env-file=.env scripts/integration.js"
+    "test:integration": "node --env-file=.env scripts/integration.js",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check"
   },
   "dependencies": {
     "ajv": "^8.17.1",
@@ -18,5 +23,11 @@
     "express-session": "^1.18.1",
     "mongodb": "^6.16.0",
     "pg": "^8.16.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
+    "globals": "17.15.0",
+    "prettier": "3.10.2"
   }
 }
