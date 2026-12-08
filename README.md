@@ -1,45 +1,87 @@
-# Express backend exam starter
+# Express backend starter
 
-A JavaScript API with a sample equipment lending domain. Follow the actual exam brief when replacing the sample.
+The backend lives in `server/`, following the layout of the reference project.
+Use the assignment to decide which resources, persistence, and access rules to add.
 
 ## Run locally
 
-For local development, use Node.js 22.13+ on the 22 release line or Node.js 24+,
-and Docker Compose.
+Use Node.js 22.13+ on the 22 release line or Node.js 24+.
 
 ```sh
+cd server
 npm ci
-cp .env.example .env
-node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
-```
-
-Set `SESSION_SECRET` in `.env` to the generated value, then run:
-
-```sh
-docker compose up -d --wait
-npm run setup
 npm start
 ```
 
-The API runs at http://localhost:8889. Setup seeds PostgreSQL and MongoDB and can be run again without resetting existing data.
+Open [the status endpoint](http://localhost:8889/) or
+[Swagger UI](http://localhost:8889/api-docs/). The server uses port 8889 by default.
+Set `PORT` in the shell to use a different port.
 
-| Account    | Role   |
-| ---------- | ------ |
-| alice, bob | editor |
-| viewer     | viewer |
-| admin      | admin  |
+## Local authentication
 
-All four accounts use `demo-pass` for local practice. Log in with `POST /auth/login` and send the returned session cookie on protected routes. POST and PATCH use JSON, including `{}` for logout and loan returns. See the [API contract](docs/openapi.json), also served at `GET /openapi.json`.
+The starter provides `POST /auth/login`, `GET /auth/me`, and `POST /auth/logout`.
+The status endpoint and login are public. Login accepts a JSON username and
+password, and issues an HTTP-only session cookie. Swagger UI uses that cookie
+for subsequent requests. Other API clients should use a cookie jar.
 
-## Adapt the template
+Sessions expire after 30 minutes. The server reloads the account and its role
+on each authenticated request. Logout destroys the server-side session and
+clears the cookie. Sessions are held in memory for local use and expire on
+restart. Set `SESSION_SECRET` to a random value of at least 32 characters to
+configure the signing secret. Local development generates one at startup by
+default. `NODE_ENV=production` requires a configured secret and HTTPS cookies.
 
-- Start at `app.js` for database wiring and `create-app.js` for Express middleware.
-- Follow a request from `controller/api.js` to `abl/` for validation and access rules, then to `dao/` for queries and transactions.
-- Change `db/schema.sql`, `scripts/setup.js` and `validation/schemas.js` when you replace the sample entities. See [architecture.md](architecture.md) for the stock and audit guarantees.
-- After changing routes or schemas, update `docs/openapi.js` and run `node scripts/export-openapi.js`.
+### Add a test account
 
-Run `npm test` for offline tests. After database setup, run `npm run test:integration` for the HTTP walkthrough on port 8890. See [test scenarios](unit-test-scenarios.md).
+The local user DAO reads `server/dao/storage/users.json`, which is ignored by
+Git. From `server/`, create the directory with `mkdir -p dao/storage` and
+generate a salted hash by pasting a local password at the shell prompt:
 
-Run `npm run lint` and `npm run format:check` to check the code. Run `npm run format` to apply formatting.
+```sh
+read -rs EXAM_PASSWORD
+printf '%s' "$EXAM_PASSWORD" | node -e 'const fs = require("node:fs"); require("./lib/password").hashPassword(fs.readFileSync(0, "utf8")).then(console.log)'
+unset EXAM_PASSWORD
+```
 
-Codex assisted with the sample implementation, tests, documentation and cleanup. Update this disclosure to reflect actual AI use for the exam.
+Save this array in `dao/storage/users.json` with the generated hash. Choose
+the role and test identities from the actual assignment.
+
+```json
+[
+  {
+    "id": "local-user-1",
+    "username": "local-user",
+    "displayName": "Local User",
+    "role": "replace-with-assignment-role",
+    "passwordHash": "replace-with-generated-hash"
+  }
+]
+```
+
+Use **Try it out** on `POST /auth/login` in Swagger UI, then call `GET /auth/me`.
+If the assignment requires a database, move user provisioning into its setup
+and replace the local DAO's `findByUsername` and `findById` methods.
+
+## Add a resource
+
+- Mount the resource router in `server/app.js`.
+- Register each route in `server/controller/<resource>.js`, as shown in
+  `server/controller/health.js`.
+- Put each handler in its own file under `server/abl/<resource>/`. Use the shared
+  Zod validation helper in `server/validation/schemas.js`.
+- Add DAO modules under `server/dao/` when the assignment calls for persistence.
+- Call `requireRoles(req.user)` for authenticated access or pass the allowed
+  roles as additional arguments. For private records, call
+  `requireOwner(req.user, record?.ownerId)` so missing and foreign records both
+  return `404`. Use the assignment to decide whether any role has broader access.
+- Describe new routes and their inputs and responses in `server/docs/openapi.js`.
+
+The API uses `{ "error": { "code": "...", "message": "..." } }` for errors.
+Validation errors also include `details`. The access helpers return `401` for
+missing authentication and `403` for a disallowed role.
+
+From `server/`, run `npm test`, `npm run lint`, and `npm run format:check`.
+
+Codex assisted with the starter layout, authentication, authorization helpers,
+Zod validation, Swagger UI, and tests.
+Update this disclosure to reflect actual AI use for the assignment.
